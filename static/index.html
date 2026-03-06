@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ТУСИЧ — Своя игра</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <h1 style="margin:0 0 6px;">ТУСИЧ — Своя игра</h1>
+  <div class="muted">Данные вопросов берутся из <code>/questions/questions.json</code>. F5 не сбрасывает (кеш).</div>
+
+  <section id="viewReg" class="card" style="display:none;">
+    <div class="row" style="justify-content: space-between;">
+      <h2 style="margin:0;">Шаг 1 — регистрация команд</h2>
+      <span class="pill" id="status">…</span>
+    </div>
+
+    <div class="muted" style="margin-top:6px;">Минимум 2, максимум 6. Названия уникальны.</div>
+
+    <div class="hr"></div>
+
+    <div class="teamList" id="teamInputs"></div>
+
+    <div class="row" style="margin-top:12px;">
+      <button id="btnAddTeam">+ Добавить команду</button>
+      <button id="btnRemoveTeam">− Удалить последнюю</button>
+      <button id="btnRegSave" class="primary" disabled>Сохранить и начать игру</button>
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+      <button id="btnRegLoad">Загрузить из кеша</button>
+      <button id="btnClearAll" class="danger">Сбросить всё (очистить кеш)</button>
+    </div>
+  </section>
+
+  <section id="viewGame" class="card" style="display:none;">
+    <div class="row" style="justify-content: space-between;">
+      <h2 style="margin:0;">Шаг 2 — игра</h2>
+      <div class="row">
+        <button id="btnUndo" disabled>Undo</button>
+        <button id="btnBackToReg">Назад</button>
+        <button id="btnResetScores">Сброс очков</button>
+        <button id="btnResetBoard">Сброс поля</button>
+        <button id="btnResetAll" class="danger">Сброс всего</button>
+      </div>
+    </div>
+
+    <div class="scoreboard" id="scoreboard"></div>
+    <table class="board" id="board"></table>
+
+    <div class="muted" style="margin-top:10px;">
+      Ячейки строятся автоматически по категориям и номиналам из JSON.
+    </div>
+  </section>
+
+  <div class="backdrop" id="backdrop">
+    <div class="modal" id="modal">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <div class="muted" id="qCat">Категория</div>
+          <h2 id="qTitle" style="margin:2px 0 0;">Вопрос</h2>
+        </div>
+        <span class="pill" id="qValuePill">100</span>
+      </div>
+
+      <div class="muted" id="qHint" style="margin-top:10px;">Нажмите «Старт», чтобы показать вопрос.</div>
+
+      <div id="qText" style="margin: 12px 0 12px; font-size: 16px;">…</div>
+
+      <div class="row" style="justify-content: space-between; margin: 8px 0;">
+        <div class="muted">Таймер: <b id="timerLabel">—</b></div>
+        <div class="muted" id="ansTimerRow" style="display:none;">Ответ: <b id="ansTimerLabel">—</b></div>
+        <div class="row">
+          <button id="btnTimerStart" class="primary">Старт</button>
+          <button id="btnTimerPause">Пауза</button>
+          <button id="btnTimerReset">Сброс</button>
+        </div>
+      </div>
+
+      <div class="mediaBox" id="mediaBox"></div>
+
+      <div class="answerBox" id="answerBox" style="display:none;">
+        <div class="muted" style="margin-bottom:6px;">Правильный ответ:</div>
+                <div id="answerResult" class="answer-result"></div>
+<div id="aText" style="font-size: 16px;"></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="row" style="margin-bottom: 6px;">
+        <span class="muted">Кому начислить?</span>
+      </div>
+      <div class="row" id="awardBtns"></div>
+
+      <div class="hr"></div>
+
+      <div class="row" style="justify-content: space-between;">
+        <button id="btnNobody">Никому</button>
+        <div class="row">
+          <button id="btnAll" class="primary">Всем +N</button>
+          <button id="btnShowAnswer" class="primary">Показать ответ</button>
+          <button id="btnDone" class="primary" style="display:none;">Закрыть вопрос</button>
+          <button id="btnClose">Отмена</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

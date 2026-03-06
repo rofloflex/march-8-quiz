@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+
+quiz/
+venv/
+.env
+
+.idea/
+.vscode/
+
+dev_tools/
+start.txt
+media/media_in.txt
+questions/questions — копия.json
+
+media/*
+!media/.gitkeep
